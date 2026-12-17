@@ -43,11 +43,10 @@ def run_task(prompt: str, task_complexity="medium", latency_sensitive=False, bud
         messages=[{"role": "user", "content": prompt}],
     )
 
-    #"".join(
-    #    block.text for block in response.content if block.type == "text"
-    #).strip()
-    return response.content[0].text
-
+    return "".join(
+        block.text for block in response.content if block.type == "text"
+    ).strip()
+    
 print("Available models:", list_active_models())
 
 # Example 1: High-volume support ticket triage (speed & cost matter)
